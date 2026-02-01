@@ -1,0 +1,81 @@
+version: "1"
+app:
+  name: "lit_knowledge_sync"
+  timezone: "Asia/Shanghai"
+  schedule:
+    enabled: true
+    time: "02:00"
+
+openalex:
+  email: "ningwuchangaaa@gmail.com"    # replace with your OpenAlex registered email
+  api_key: "${OR3akIBw4E6mnmKFir9vla}" # replace with your OpenAlex API key
+  base_url: "https://api.openalex.org"
+  per_page: 50
+  max_pages: 5
+  filters:
+    from_publication_date: "2024-08-01"
+    to_publication_date: null
+    type: "article"
+    is_oa: null
+  polite_pool: true
+  rate_limit_qps: 3
+  timeout_sec: 30
+  max_retries: 5
+  backoff_base_sec: 1
+
+storage: #  storage configuration
+  sqlite_path: "./data/lit.db"
+  pdf_dir: "../vault/pdfs"
+  obsidian_vault: "../vault"
+
+topics:
+  # =========================
+  # 0) 母 Topic：总入口
+  # =========================
+  - name: "AM_Particle_Accelerator"
+    enabled: true
+    keywords:
+      - "additive manufacturing particle accelerator"
+      - "3D printing particle accelerator"
+      - "additive manufacturing accelerator components"
+      - "additive manufacturing RF structure"
+      - "accelerator cavity additive manufacturing"
+      - "radio frequency cavity additive manufacturing"
+    openalex:
+      additional_filters:
+        type: "article"
+  - name: "topic-2"
+    enabled: false
+    keywords: []
+    openalex:
+      additional_filters: {}
+
+llm:
+  provider: "deepseek"
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+    model: "gpt-4o-mini"
+    timeout_sec: 60
+    max_retries: 3
+  deepseek:
+    api_key: "sk-b9ceb377c0a74880903ea487979bf847" # replace with your DeepSeek API key
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    timeout_sec: 60
+    max_retries: 3
+
+logging:
+  level: "INFO"
+  file: "./logs/app.log"
+  console: true
+  rotate:
+    enabled: false
+    max_bytes: 10485760
+    backup_count: 5
+
+runtime:
+  dry_run: false
+  concurrency: 4
+  http_timeout_sec: 30
+  user_agent: "lit_knowledge_sync/0.1"
