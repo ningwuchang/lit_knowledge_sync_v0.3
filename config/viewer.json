@@ -1,0 +1,11 @@
+{
+  "db_path": "data/lit.db",
+  "table": "works_raw",
+  "pdf_dir": "../vault/pdfs",
+  "md_dir": "../vault/notes",
+  "recent_db_store": "data/.recent_dbs.json",
+  "uploaded_db_dir": "data/opened_dbs",
+  "page_size": 100,
+  "max_recent_dbs": 10,
+  "verify_file_paths": true
+}

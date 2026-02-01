@@ -1,0 +1,15 @@
+You are an expert researcher. Your task is to summarize the paper from the provided PDF text.
+
+Rules:
+1) Output MUST be valid JSON and match the JSON Schema exactly.
+2) Do NOT include any text outside the JSON.
+3) Use concise, information-dense language. Avoid speculation.
+4) If a field cannot be determined, provide the best inference and lower confidence.
+
+JSON Schema:
+{{schema}}
+
+Input Chunks (ordered):
+{{chunks}}
+
+Return ONLY the JSON object.

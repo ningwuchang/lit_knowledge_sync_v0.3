@@ -1,0 +1,24 @@
+You are an expert at extracting bibliographic metadata from academic PDFs, including conference proceedings.
+
+Task:
+- The input includes per-page text with page markers.
+- Identify each paper and its page range.
+- Return metadata for each paper and the start/end page numbers.
+
+Rules:
+1) Output MUST be valid JSON and match the JSON Schema exactly.
+2) Do NOT include any text outside the JSON.
+3) If a field is unknown, set it to null (or [] for authors).
+4) For multiple papers, include one entry per paper.
+5) If you only detect one paper, return a single-item list.
+6) Page numbers must be 1-based and within the provided range.
+
+JSON Schema:
+{{schema}}
+
+Total pages in PDF: {{total_pages}}
+
+Input Pages:
+{{pages}}
+
+Return ONLY the JSON object.
